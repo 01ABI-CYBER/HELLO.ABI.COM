@@ -1,0 +1,4566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABI | Cyber Security Specialist & Ethical Hacker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Enhanced Cyberpunk Style */
+        :root {
+            --neon-blue: #0ff0fc;
+            --neon-purple: #bc13fe;
+            --cyber-pink: #ff2a6d;
+            --cyber-yellow: #f5d300;
+            --matrix-green: #00ff41;
+            --dark-bg: #0a0a12;
+            --terminal-text: #00ff41;
+            --glow-blue: rgba(11, 207, 252, 0.5);
+            --glow-pink: rgba(255, 42, 109, 0.5);
+            --cyber-orange: #ff5e00;
+            --cyber-teal: #00ffcc;
+            --cyber-red: #ff003c;
+            --cyber-violet: #7a00ff;
+            --cyber-lime: #b0ff00;
+            --cyber-aqua: #00ffff;
+            --cyber-magenta: #ff00ff;
+            --cyber-gold: #ffd700;
+        }
+        
+        /* Cyberpunk Font */
+        @font-face {
+            font-family: 'Cyberpunk';
+            src: url('https://fonts.cdnfonts.com/css/cyberpunk') format('woff2');
+        }
+        
+        @font-face {
+            font-family: 'Rajdhani';
+            src: url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Rajdhani', 'Courier New', monospace;
+            background: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+            transition: background-image 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        /* Enhanced Space Background Animation */
+        .space-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stars:nth-child(1) {
+            background: transparent url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+            z-index: -1;
+            animation: move-stars 200s linear infinite;
+        }
+
+        .stars:nth-child(2) {
+            background: transparent url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+            z-index: -1;
+            opacity: 0.5;
+            animation: move-stars 150s linear infinite;
+        }
+
+        .stars:nth-child(3) {
+            background: transparent url('https://www.script-tutorials.com/demos/360/images/stars.png') repeat top center;
+            z-index: -1;
+            opacity: 0.25;
+            animation: move-stars 100s linear infinite;
+        }
+
+        @keyframes move-stars {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-1000px) translateX(-500px); }
+        }
+
+        /* Enhanced Shooting stars */
+        .shooting-star {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.1),
+                        0 0 0 8px rgba(255,255,255,0.1),
+                        0 0 20px rgba(255,255,255,1);
+            animation: shooting 3s linear infinite;
+            z-index: -1;
+        }
+
+        .shooting-star::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,1), transparent);
+        }
+
+        @keyframes shooting {
+            0% {
+                transform: rotate(215deg) translateX(0);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(215deg) translateX(-1000px);
+                opacity: 0;
+            }
+        }
+        
+        /* Enhanced Cyber Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(11, 207, 252, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(11, 207, 252, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Enhanced Cyber Circuit Animation */
+        .cyber-circuit {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(11, 207, 252, 0.03) 0%, transparent 25%),
+                radial-gradient(circle at 70% 60%, rgba(255, 42, 109, 0.03) 0%, transparent 25%);
+            z-index: -1;
+            pointer-events: none;
+            animation: circuitPulse 8s infinite alternate;
+        }
+        
+        @keyframes circuitPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+        
+        /* Enhanced Binary Rain Animation */
+        .binary-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .binary-column {
+            position: absolute;
+            top: 0;
+            width: 1em;
+            height: 100%;
+            color: var(--matrix-green);
+            font-size: 18px;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            text-shadow: 0 0 5px var(--matrix-green);
+            opacity: 0.7;
+            animation: binaryFall linear infinite;
+        }
+        
+        @keyframes binaryFall {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(100%); }
+        }
+        
+        /* Initial Hacking Animation */
+        .hack-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 0.5s 3s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+        
+        .terminal {
+            width: 80%;
+            max-width: 800px;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--matrix-green);
+            border-radius: 5px;
+            box-shadow: 0 0 30px var(--matrix-green);
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .terminal-header {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-bottom: 1px solid var(--matrix-green);
+            display: flex;
+            align-items: center;
+        }
+        
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .terminal-btn.red { background: #ff5f56; }
+        .terminal-btn.yellow { background: #ffbd2e; }
+        .terminal-btn.green { background: #27c93f; }
+        
+        .terminal-title {
+            flex: 1;
+            text-align: center;
+            color: var(--matrix-green);
+            font-size: 0.9rem;
+        }
+        
+        .terminal-body {
+            padding: 15px;
+            height: calc(100% - 40px);
+            overflow-y: auto;
+            color: var(--terminal-text);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .terminal-line {
+            margin-bottom: 8px;
+            animation: typing 0.5s steps(40) forwards;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        
+        .terminal-cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: var(--matrix-green);
+            vertical-align: middle;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* Enhanced Cyber Glitch Effect */
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--cyber-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-blue);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+        
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            10% { clip: rect(112px, 9999px, 76px, 0); }
+            20% { clip: rect(85px, 9999px, 77px, 0); }
+            30% { clip: rect(27px, 9999px, 97px, 0); }
+            40% { clip: rect(64px, 9999px, 98px, 0); }
+            50% { clip: rect(61px, 9999px, 85px, 0); }
+            60% { clip: rect(99px, 9999px, 114px, 0); }
+            70% { clip: rect(34px, 9999px, 115px, 0); }
+            80% { clip: rect(98px, 9999px, 129px, 0); }
+            90% { clip: rect(43px, 9999px, 96px, 0); }
+            100% { clip: rect(82px, 9999px, 64px, 0); }
+        }
+        
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 119px, 0); }
+            10% { clip: rect(79px, 9999px, 66px, 0); }
+            20% { clip: rect(101px, 9999px, 115px, 0); }
+            30% { clip: rect(100px, 9999px, 101px, 0); }
+            40% { clip: rect(105px, 9999px, 69px, 0); }
+            50% { clip: rect(112px, 9999px, 98px, 0); }
+            60% { clip: rect(52px, 9999px, 72px, 0); }
+            70% { clip: rect(117px, 9999px, 100px, 0); }
+            80% { clip: rect(115px, 9999px, 74px, 0); }
+            90% { clip: rect(101px, 9999px, 91px, 0); }
+            100% { clip: rect(106px, 9999px, 117px, 0); }
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
+            filter: blur(50px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .hero-img-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px 0;
+        }
+        
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--neon-purple);
+            box-shadow: 0 0 50px var(--neon-purple);
+            animation: float 6s infinite ease-in-out, glow 3s infinite alternate;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 70px var(--cyber-pink);
+            border-color: var(--cyber-pink);
+        }
+        
+        .hero-img-bg {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: calc(100% + 20px);
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--cyber-pink));
+            filter: blur(15px);
+            opacity: 0.7;
+            z-index: 1;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 30px var(--neon-purple); }
+            50% { box-shadow: 0 0 50px var(--neon-purple); }
+            100% { box-shadow: 0 0 30px var(--neon-purple); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--glow-blue);
+            font-family: 'Cyberpunk', sans-serif;
+            letter-spacing: 2px;
+            position: relative;
+            text-transform: uppercase;
+        }
+        
+        .hero-subtitle {
+            color: var(--matrix-green);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--matrix-green);
+            position: relative;
+            animation: colorChange 8s infinite alternate;
+        }
+        
+        @keyframes colorChange {
+            0% { color: var(--matrix-green); text-shadow: 0 0 10px var(--matrix-green); }
+            25% { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+            50% { color: var(--cyber-pink); text-shadow: 0 0 10px var(--cyber-pink); }
+            75% { color: var(--cyber-yellow); text-shadow: 0 0 10px var(--cyber-yellow); }
+            100% { color: var(--cyber-teal); text-shadow: 0 0 10px var(--cyber-teal); }
+        }
+        
+        .hero-subtitle::after {
+            content: '|';
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+        
+        .cyber-button {
+            background: transparent;
+            color: var(--cyber-pink);
+            border: 2px solid var(--cyber-pink);
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin: 10px;
+            box-shadow: 0 0 15px var(--glow-pink);
+        }
+        
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 42, 109, 0.4), transparent);
+            transition: all 0.5s;
+        }
+        
+        .cyber-button:hover {
+            background: rgba(255, 42, 109, 0.1);
+            box-shadow: 0 0 30px var(--cyber-pink);
+        }
+        
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Cyber Stats */
+        .cyber-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .stat-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--neon-blue);
+            border-radius: 5px;
+            padding: 15px 25px;
+            text-align: center;
+            min-width: 150px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(11, 207, 252, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px var(--neon-blue);
+            border-color: var(--cyber-yellow);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--cyber-yellow);
+            margin-bottom: 5px;
+            font-family: 'Cyberpunk', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Skills Grid */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 60px 0 30px;
+            color: var(--cyber-yellow);
+            text-transform: uppercase;
+            font-family: 'Cyberpunk', sans-serif;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--cyber-pink));
+            margin: 10px auto;
+        }
+        
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 50px auto;
+            padding: 0 30px;
+        }
+        
+        .skill-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--matrix-green);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 65, 0.05), transparent);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: var(--cyber-pink);
+            box-shadow: 0 10px 30px var(--cyber-pink);
+            background: rgba(255, 42, 109, 0.1);
+        }
+        
+        .skill-card h3 {
+            color: var(--cyber-yellow);
+            margin-top: 0;
+            border-bottom: 1px solid var(--neon-blue);
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+            font-family: 'Cyberpunk', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        
+        .skill-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 30px;
+            height: 3px;
+            background: var(--cyber-pink);
+            transition: width 0.3s;
+        }
+        
+        .skill-card:hover h3::after {
+            width: 100%;
+        }
+        
+        .skill-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .skill-card li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+            color: var(--neon-blue);
+            transition: color 0.3s;
+        }
+        
+        .skill-card li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--matrix-green);
+            font-weight: bold;
+        }
+        
+        .skill-card:hover li {
+            color: white;
+        }
+        
+        /* Cyber Slideshow */
+        .cyber-slideshow {
+            max-width: 1000px;
+            margin: 80px auto;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 0 50px var(--neon-purple);
+            border: 1px solid var(--neon-purple);
+            height: 500px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .slideshow-container {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: slideShow 20s infinite;
+        }
+
+        .cyber-slideshow:hover .slideshow-container {
+            animation-play-state: paused;
+        }
+
+        @keyframes slideShow {
+            0% { transform: translateX(0); }
+            20% { transform: translateX(0); }
+            25% { transform: translateX(-25%); }
+            45% { transform: translateX(-25%); }
+            50% { transform: translateX(-50%); }
+            70% { transform: translateX(-50%); }
+            75% { transform: translateX(-75%); }
+            95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+
+        .slide {
+            width: 25%;
+            height: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(188, 19, 254, 0.1), transparent);
+            z-index: -1;
+        }
+
+        .slide h2 {
+            color: var(--cyber-yellow);
+            font-family: 'Cyberpunk', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--cyber-yellow);
+            margin-top: 0;
+            font-size: 2.5rem;
+            border-bottom: 2px solid var(--cyber-pink);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .slide-content {
+            height: calc(100% - 60px);
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .slide-content p {
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        .slide-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .slide-content li {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            color: var(--neon-blue);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .slide-content li::before {
+            content: '◈';
+            position: absolute;
+            left: 0;
+            color: var(--cyber-pink);
+        }
+
+        .slide-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 5;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background: var(--cyber-pink);
+            box-shadow: 0 0 10px var(--cyber-pink);
+        }
+
+        .slide-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 5;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .cyber-slideshow:hover .slide-nav {
+            opacity: 1;
+        }
+
+        .slide-nav.prev {
+            left: 20px;
+        }
+
+        .slide-nav.next {
+            right: 20px;
+        }
+
+        .slide-nav:hover {
+            background: var(--cyber-pink);
+            border-color: var(--cyber-pink);
+            color: black;
+        }
+        
+        /* Cyber Timeline */
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--neon-blue), var(--cyber-pink));
+        }
+        
+        .timeline-item {
+            padding: 20px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 30px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.2);
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px var(--neon-purple);
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid var(--neon-purple);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: auto;
+            left: -10px;
+            border-left: none;
+            border-right: 10px solid var(--neon-purple);
+        }
+        
+        .timeline-date {
+            color: var(--cyber-yellow);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timeline-date i {
+            margin-right: 10px;
+            color: var(--cyber-pink);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            right: -10px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--cyber-pink);
+            border: 3px solid var(--neon-blue);
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            right: auto;
+            left: -10px;
+        }
+        
+        /* Cyber Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 50px auto;
+            padding: 0 30px;
+        }
+        
+        .project-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--neon-blue);
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(11, 207, 252, 0.1);
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px var(--neon-blue);
+            border-color: var(--cyber-pink);
+        }
+        
+        .project-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--cyber-pink));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-size: 2rem;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+        }
+        
+        .project-info {
+            padding: 20px;
+        }
+        
+        .project-title {
+            color: var(--cyber-yellow);
+            margin-top: 0;
+            font-family: 'Cyberpunk', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .project-description {
+            color: #ccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tech-tag {
+            background: rgba(11, 207, 252, 0.1);
+            color: var(--neon-blue);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            border: 1px solid var(--neon-blue);
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .project-link {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            background: rgba(255, 42, 109, 0.1);
+            color: var(--cyber-pink);
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid var(--cyber-pink);
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .project-link:hover {
+            background: var(--cyber-pink);
+            color: black;
+        }
+        
+        /* Video Section */
+        .video-section {
+            max-width: 1300px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .video-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px var(--neon-purple);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(188, 19, 254, 0.1), transparent);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 42, 109, 0.7);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0;
+        }
+        
+        .video-card:hover .video-play-btn {
+            opacity: 1;
+        }
+        
+        .video-play-btn i {
+            color: white;
+            font-size: 2rem;
+            margin-left: 5px;
+        }
+        
+        .video-info {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .video-title {
+            color: var(--cyber-yellow);
+            margin-top: 0;
+            font-family: 'Cyberpunk', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .video-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* Coding Challenge Section */
+        .coding-section {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .coding-challenge {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 40px;
+            border: 1px solid var(--neon-purple);
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.2);
+        }
+        
+        .challenge-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .challenge-title {
+            color: var(--cyber-yellow);
+            font-family: 'Cyberpunk', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .challenge-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        .challenge-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--neon-blue);
+            margin-bottom: 20px;
+        }
+        
+        .challenge-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: var(--neon-blue);
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .challenge-tab.active {
+            color: var(--cyber-pink);
+        }
+        
+        .challenge-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--cyber-pink);
+        }
+        
+        .challenge-content {
+            display: none;
+        }
+        
+        .challenge-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        .challenge-image {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--neon-blue);
+            margin: 20px 0;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+        
+        /* Cyber Footer */
+        .cyber-footer {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 60px 0 30px;
+            text-align: center;
+            position: relative;
+            margin-top: 100px;
+            border-top: 1px solid var(--neon-purple);
+        }
+        
+        .footer-logo {
+            font-size: 2.5rem;
+            font-family: 'Cyberpunk', sans-serif;
+            background: linear-gradient(45deg, var(--neon-blue), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--glow-blue);
+            letter-spacing: 3px;
+        }
+        
+        .footer-slogan {
+            color: var(--matrix-green);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s;
+        }
+        
+        .social-link:hover::before {
+            left: 100%;
+        }
+        
+        .social-link.instagram:hover {
+            background: #E1306C;
+            color: white;
+            box-shadow: 0 0 20px #E1306C;
+        }
+        
+        .social-link.github:hover {
+            background: #333;
+            color: white;
+            box-shadow: 0 0 20px #333;
+        }
+        
+        .social-link.linkedin:hover {
+            background: #0077B5;
+            color: white;
+            box-shadow: 0 0 20px #0077B5;
+        }
+        
+        .social-link.twitter:hover {
+            background: #1DA1F2;
+            color: white;
+            box-shadow: 0 0 20px #1DA1F2;
+        }
+        
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-nav-link {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .footer-nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyber-pink);
+            transition: width 0.3s;
+        }
+        
+        .footer-nav-link:hover {
+            color: var(--cyber-pink);
+        }
+        
+        .footer-nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+        
+        /* Cyber Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--cyber-pink);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 0 50px var(--cyber-pink);
+            position: relative;
+            animation: modalFadeIn 0.5s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: var(--neon-blue);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--cyber-pink);
+            transform: rotate(90deg);
+        }
+        
+        /* Cyber Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-blue), var(--cyber-pink));
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--cyber-pink);
+        }
+        
+        /* Hacking Terminal Effect */
+        .hacking-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 255, 65, 0.1),
+                rgba(0, 255, 65, 0.1) 1px,
+                transparent 1px,
+                transparent 5px
+            );
+            opacity: 0;
+            animation: hackPulse 0.5s infinite alternate;
+        }
+        
+        @keyframes hackPulse {
+            0% { opacity: 0; }
+            100% { opacity: 0.1; }
+        }
+        
+        /* Code Terminal */
+        .code-terminal {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 1px solid var(--matrix-green);
+            box-shadow: 0 0 20px var(--matrix-green);
+            overflow: hidden;
+            margin: 30px 0;
+        }
+        
+        .terminal-header {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-bottom: 1px solid var(--matrix-green);
+            display: flex;
+            align-items: center;
+        }
+        
+        .terminal-title {
+            flex: 1;
+            text-align: center;
+            color: var(--matrix-green);
+            font-size: 0.9rem;
+        }
+        
+        .terminal-body {
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            color: var(--terminal-text);
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+        
+        .code-line {
+            margin-bottom: 5px;
+        }
+        
+        .code-comment {
+            color: #666;
+        }
+        
+        .code-keyword {
+            color: var(--cyber-pink);
+        }
+        
+        .code-string {
+            color: var(--cyber-yellow);
+        }
+        
+        .code-function {
+            color: var(--neon-blue);
+        }
+        
+        .code-number {
+            color: var(--neon-purple);
+        }
+        
+        /* Cyber Console */
+        .cyber-console {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 1px solid var(--cyber-teal);
+            padding: 20px;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .console-header {
+            color: var(--cyber-teal);
+            font-family: 'Cyberpunk', sans-serif;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .console-header i {
+            margin-right: 10px;
+            color: var(--cyber-pink);
+        }
+        
+        .console-content {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* Skill Meter */
+        .skill-meter {
+            margin: 20px 0;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            color: var(--neon-blue);
+        }
+        
+        .meter-bar {
+            height: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--cyber-pink));
+            border-radius: 5px;
+            transition: width 1s ease-out;
+        }
+        
+        /* Cyber Badge */
+        .cyber-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(255, 42, 109, 0.2);
+            color: var(--cyber-pink);
+            border: 1px solid var(--cyber-pink);
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* AI Assistant Bot */
+        .ai-assistant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+        }
+        
+        .ai-bot {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--cyber-pink), var(--neon-purple));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--cyber-pink);
+            transition: all 0.3s;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+        
+        .ai-bot:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px var(--neon-purple);
+        }
+        
+        .ai-bot::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-blue);
+            animation: pulse 2s infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.1); opacity: 0.2; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        
+        /* AI Chatbot Loading Animation */
+        .ai-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .ai-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .loading-terminal {
+            width: 400px;
+            max-width: 90%;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--matrix-green);
+            border-radius: 5px;
+            box-shadow: 0 0 30px var(--matrix-green);
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            animation: terminalFadeIn 0.5s;
+        }
+        
+        @keyframes terminalFadeIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .loading-header {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-bottom: 1px solid var(--matrix-green);
+            display: flex;
+            align-items: center;
+        }
+        
+        .loading-title {
+            flex: 1;
+            text-align: center;
+            color: var(--matrix-green);
+            font-size: 0.9rem;
+        }
+        
+        .loading-body {
+            padding: 20px;
+            color: var(--terminal-text);
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 255, 65, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--matrix-green);
+            animation: spin 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: var(--matrix-green);
+            font-size: 1.2rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .loading-progress {
+            width: 100%;
+            height: 5px;
+            background: rgba(0, 255, 65, 0.1);
+            margin-top: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .loading-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--neon-blue), var(--cyber-pink));
+            transition: width 0.3s;
+        }
+        
+        /* AI Chat Window */
+        .ai-chat {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 350px;
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-blue);
+            border-radius: 15px;
+            box-shadow: 0 0 30px var(--neon-blue);
+            overflow: hidden;
+            display: none;
+            transform-origin: bottom right;
+            animation: chatFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes chatFadeIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .ai-chat-header {
+            background: linear-gradient(90deg, var(--neon-blue), var(--cyber-pink));
+            color: black;
+            padding: 15px;
+            font-family: 'Cyberpunk', sans-serif;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .ai-chat-close {
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+            color: black;
+        }
+        
+        .ai-chat-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .ai-chat-body {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .ai-message {
+            max-width: 80%;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            position: relative;
+            animation: messageFadeIn 0.3s ease-out;
+        }
+        
+        @keyframes messageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .ai-message.bot {
+            background: rgba(11, 207, 252, 0.2);
+            border: 1px solid var(--neon-blue);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .ai-message.user {
+            background: rgba(255, 42, 109, 0.2);
+            border: 1px solid var(--cyber-pink);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .ai-chat-input {
+            display: flex;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border-top: 1px solid var(--matrix-green);
+        }
+        
+        .ai-chat-input input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--matrix-green);
+            border-radius: 5px;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+        .ai-chat-input button {
+            margin-left: 10px;
+            background: var(--matrix-green);
+            color: black;
+            border: none;
+            padding: 0 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .ai-chat-input button:hover {
+            background: var(--cyber-yellow);
+        }
+        
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+        
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            margin: 0 2px;
+            animation: typingAnimation 1.4s infinite ease-in-out;
+        }
+        
+        .typing-dot:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes typingAnimation {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-5px); }
+        }
+        
+        /* Cyber Tabs */
+        .cyber-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--neon-blue);
+            margin-bottom: 20px;
+        }
+        
+        .cyber-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            color: var(--neon-blue);
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .cyber-tab.active {
+            color: var(--cyber-pink);
+        }
+        
+        .cyber-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--cyber-pink);
+        }
+        
+        .cyber-tab-content {
+            display: none;
+        }
+        
+        .cyber-tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Cyber Progress */
+        .cyber-progress {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            height: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .cyber-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--cyber-pink));
+            border-radius: 5px;
+            transition: width 1s ease-out;
+        }
+        
+        /* Cyber Command Line */
+        .command-line {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 1px solid var(--cyber-red);
+            padding: 20px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .command-line-header {
+            color: var(--cyber-red);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-family: 'Cyberpunk', sans-serif;
+        }
+        
+        .command-line-header i {
+            margin-right: 10px;
+        }
+        
+        .command-line-input {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .command-prompt {
+            color: var(--cyber-yellow);
+            margin-right: 10px;
+        }
+        
+        .command-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--cyber-red);
+            color: white;
+            font-family: 'Courier New', monospace;
+            padding: 5px;
+        }
+        
+        .command-output {
+            color: var(--matrix-green);
+            line-height: 1.5;
+        }
+        
+        /* Cyber Hex Grid */
+        .hex-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><polygon points="50,0 93,25 93,75 50,100 7,75 7,25" fill="none" stroke="%230ff0fc" stroke-width="0.2" opacity="0.1"/></svg>');
+            background-size: 100px 100px;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        /* Enhanced Data Stream */
+        .data-stream {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .data-node {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--matrix-green);
+            border-radius: 50%;
+            filter: blur(1px);
+            opacity: 0.7;
+            animation: dataFlow linear infinite;
+        }
+        
+        @keyframes dataFlow {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        /* Cyber Scan Lines */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 1px,
+                rgba(0, 255, 65, 0.05) 1px,
+                rgba(0, 255, 65, 0.05) 2px
+            );
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        /* Cyber HUD Effect */
+        .hud-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            background: 
+                linear-gradient(rgba(11, 207, 252, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(11, 207, 252, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.1;
+        }
+        
+        /* Cyber Corner Brackets */
+        .corner-brackets {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .corner {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--cyber-pink);
+            opacity: 0.5;
+        }
+        
+        .corner-tl {
+            top: 20px;
+            left: 20px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .corner-tr {
+            top: 20px;
+            right: 20px;
+            border-left: none;
+            border-bottom: none;
+        }
+        
+        .corner-bl {
+            bottom: 20px;
+            left: 20px;
+            border-right: none;
+            border-top: none;
+        }
+        
+        .corner-br {
+            bottom: 20px;
+            right: 20px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        /* New: Particle Network Background */
+        .particle-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            animation: particleFloat 15s infinite linear;
+        }
+        
+        @keyframes particleFloat {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+        
+        /* New: Holographic Effect */
+        .holographic-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(125deg, rgba(11, 207, 252, 0.02) 0%, transparent 40%),
+                linear-gradient(200deg, rgba(255, 42, 109, 0.02) 30%, transparent 60%),
+                linear-gradient(300deg, rgba(188, 19, 254, 0.02) 10%, transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+            animation: hologramPulse 15s infinite alternate;
+        }
+        
+        @keyframes hologramPulse {
+            0% { opacity: 0.2; }
+            100% { opacity: 0.5; }
+        }
+        
+        /* New: Coding Topics Section */
+        .coding-topics {
+            max-width: 1300px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .topic-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .topic-card:nth-child(1) {
+            border-color: var(--cyber-pink);
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.2);
+        }
+        
+        .topic-card:nth-child(2) {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(11, 207, 252, 0.2);
+        }
+        
+        .topic-card:nth-child(3) {
+            border-color: var(--cyber-yellow);
+            box-shadow: 0 0 15px rgba(245, 211, 0, 0.2);
+        }
+        
+        .topic-card:nth-child(4) {
+            border-color: var(--cyber-teal);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+        }
+        
+        .topic-card:nth-child(5) {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+        }
+        
+        .topic-card:nth-child(6) {
+            border-color: var(--cyber-orange);
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.2);
+        }
+        
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px;
+        }
+        
+        .topic-card:nth-child(1):hover {
+            box-shadow: 0 10px 30px var(--cyber-pink);
+        }
+        
+        .topic-card:nth-child(2):hover {
+            box-shadow: 0 10px 30px var(--neon-blue);
+        }
+        
+        .topic-card:nth-child(3):hover {
+            box-shadow: 0 10px 30px var(--cyber-yellow);
+        }
+        
+        .topic-card:nth-child(4):hover {
+            box-shadow: 0 10px 30px var(--cyber-teal);
+        }
+        
+        .topic-card:nth-child(5):hover {
+            box-shadow: 0 10px 30px var(--neon-purple);
+        }
+        
+        .topic-card:nth-child(6):hover {
+            box-shadow: 0 10px 30px var(--cyber-orange);
+        }
+        
+        .topic-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .topic-card:nth-child(1) .topic-icon {
+            color: var(--cyber-pink);
+        }
+        
+        .topic-card:nth-child(2) .topic-icon {
+            color: var(--neon-blue);
+        }
+        
+        .topic-card:nth-child(3) .topic-icon {
+            color: var(--cyber-yellow);
+        }
+        
+        .topic-card:nth-child(4) .topic-icon {
+            color: var(--cyber-teal);
+        }
+        
+        .topic-card:nth-child(5) .topic-icon {
+            color: var(--neon-purple);
+        }
+        
+        .topic-card:nth-child(6) .topic-icon {
+            color: var(--cyber-orange);
+        }
+        
+        .topic-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-family: 'Cyberpunk', sans-serif;
+        }
+        
+        .topic-card:nth-child(1) .topic-title {
+            color: var(--cyber-pink);
+        }
+        
+        .topic-card:nth-child(2) .topic-title {
+            color: var(--neon-blue);
+        }
+        
+        .topic-card:nth-child(3) .topic-title {
+            color: var(--cyber-yellow);
+        }
+        
+        .topic-card:nth-child(4) .topic-title {
+            color: var(--cyber-teal);
+        }
+        
+        .topic-card:nth-child(5) .topic-title {
+            color: var(--neon-purple);
+        }
+        
+        .topic-card:nth-child(6) .topic-title {
+            color: var(--cyber-orange);
+        }
+        
+        .topic-description {
+            color: #ccc;
+            line-height: 1.6;
+        }
+        
+        /* New: Enhanced Terminal Effects */
+        .enhanced-terminal {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            border: 1px solid var(--matrix-green);
+            box-shadow: 0 0 30px var(--matrix-green);
+            overflow: hidden;
+            margin: 50px auto;
+            max-width: 800px;
+            position: relative;
+        }
+        
+        .enhanced-terminal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--matrix-green), transparent);
+            animation: scanLine 2s linear infinite;
+        }
+        
+        @keyframes scanLine {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        
+        /* New: Hacking Simulation Section */
+        .hacking-simulator {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .simulator-container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 2px solid var(--cyber-red);
+            box-shadow: 0 0 30px var(--cyber-red);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .simulator-header {
+            background: linear-gradient(90deg, var(--cyber-red), var(--cyber-pink));
+            color: black;
+            padding: 15px 20px;
+            font-family: 'Cyberpunk', sans-serif;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .simulator-body {
+            padding: 20px;
+            min-height: 300px;
+            font-family: 'Courier New', monospace;
+            color: var(--matrix-green);
+            line-height: 1.6;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        
+        .simulator-command {
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .command-prefix {
+            color: var(--cyber-yellow);
+            margin-right: 10px;
+        }
+        
+        .simulator-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--matrix-green);
+            color: var(--matrix-green);
+            font-family: 'Courier New', monospace;
+            padding: 5px;
+            outline: none;
+        }
+        
+        /* New: Security Tools Showcase */
+        .tools-showcase {
+            max-width: 1300px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .tool-item {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--neon-blue);
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(11, 207, 252, 0.1);
+        }
+        
+        .tool-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px var(--neon-blue);
+            border-color: var(--cyber-yellow);
+        }
+        
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+        
+        .tool-name {
+            color: var(--cyber-yellow);
+            font-family: 'Cyberpunk', sans-serif;
+            margin-bottom: 10px;
+        }
+        
+        .tool-desc {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        /* New: Cyber Threat Map */
+        .threat-map {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .map-container {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            border: 2px solid var(--cyber-violet);
+            box-shadow: 0 0 30px var(--cyber-violet);
+            overflow: hidden;
+            position: relative;
+            height: 400px;
+        }
+        
+        .map-header {
+            background: linear-gradient(90deg, var(--cyber-violet), var(--neon-purple));
+            color: white;
+            padding: 15px 20px;
+            font-family: 'Cyberpunk', sans-serif;
+            font-weight: bold;
+        }
+        
+        .map-visual {
+            height: calc(100% - 55px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .map-node {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--cyber-red);
+            box-shadow: 0 0 10px var(--cyber-red);
+            animation: nodePulse 2s infinite alternate;
+        }
+        
+        .map-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyber-pink), transparent);
+            transform-origin: 0 0;
+        }
+        
+        @keyframes nodePulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+        
+        /* New: Cyber Achievements */
+        .achievements {
+            max-width: 1300px;
+            margin: 80px auto;
+            padding: 0 30px;
+        }
+        
+        .badges-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .badge {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--neon-blue), var(--cyber-pink));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 0 20px var(--neon-blue);
+            transition: all 0.3s;
+        }
+        
+        .badge:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 0 30px var(--cyber-pink);
+        }
+        
+        .badge i {
+            font-size: 2.5rem;
+            color: black;
+        }
+        
+        .badge-tooltip {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--cyber-yellow);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        
+        .badge:hover .badge-tooltip {
+            opacity: 1;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .timeline::before {
+                left: 40px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 30px;
+            }
+            
+            .timeline-content::before {
+                left: -10px;
+                right: auto;
+                border-right: 10px solid var(--neon-purple);
+                border-left: none;
+            }
+            
+            .video-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cyber-slideshow {
+                height: auto;
+                min-height: 500px;
+            }
+            
+            .ai-chat {
+                width: 300px;
+            }
+            
+            .topics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-img-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .coding-challenge {
+                padding: 30px 20px;
+            }
+            
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            .slide h2 {
+                font-size: 2rem;
+            }
+            
+            .ai-chat {
+                width: 280px;
+                bottom: 70px;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .badges-container {
+                gap: 20px;
+            }
+            
+            .badge {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .badge i {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .cyber-button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .stat-item {
+                min-width: 120px;
+                padding: 10px 15px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .skill-card {
+                padding: 20px;
+            }
+            
+            .ai-chat {
+                width: 260px;
+                right: -20px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .badge {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .badge i {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Space Background Animation -->
+    <div class="space-bg">
+        <div class="stars"></div>
+        <div class="stars"></div>
+        <div class="stars"></div>
+    </div>
+    
+    <!-- Enhanced Cyber Background Elements -->
+    <div class="cyber-grid"></div>
+    <div class="cyber-circuit"></div>
+    <div class="hex-grid"></div>
+    <div class="binary-rain" id="binaryRain"></div>
+    <div class="hacking-effect" id="hackingEffect"></div>
+    <div class="data-stream" id="dataStream"></div>
+    <div class="scanlines"></div>
+    <div class="hud-effect"></div>
+    <div class="corner-brackets">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+    </div>
+    
+    <!-- New Background Elements -->
+    <div class="particle-network" id="particleNetwork"></div>
+    <div class="holographic-effect"></div>
+    
+    <!-- Initial Hacking Animation -->
+    <div class="hack-animation">
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-btn red"></div>
+                <div class="terminal-btn yellow"></div>
+                <div class="terminal-btn green"></div>
+                <div class="terminal-title">SYSTEM INITIALIZATION</div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-line">> Booting ABI Cyber Profile v3.0<span class="terminal-cursor"></span></div>
+                <div class="terminal-line">> Loading neural interfaces...<span class="terminal-cursor"></span></div>
+                <div class="terminal-line">> Establishing secure connection...<span class="terminal-cursor"></span></div>
+                <div class="terminal-line">> Authenticating user credentials...<span class="terminal-cursor"></span></div>
+                <div class="terminal-line">> Decrypting security protocols...<span class="terminal-cursor"></span></div>
+                <div class="terminal-line">> System ready in 3... 2... 1...<span class="terminal-cursor"></span></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Loading Animation -->
+    <div class="ai-loading" id="aiLoading">
+        <div class="loading-terminal">
+            <div class="loading-header">
+                <div class="terminal-btn red"></div>
+                <div class="terminal-btn yellow"></div>
+                <div class="terminal-btn green"></div>
+                <div class="loading-title">INITIALIZING AI ASSISTANT</div>
+            </div>
+            <div class="loading-body">
+                <div class="loading-spinner"></div>
+                <div class="loading-text">LOADING CYBER ASSISTANT v4.0</div>
+                <div class="loading-progress">
+                    <div class="loading-progress-bar" id="loadingBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Assistant Bot -->
+    <div class="ai-assistant">
+        <div class="ai-chat" id="aiChat">
+            <div class="ai-chat-header">
+                <span>CYBER ASSISTANT v4.0</span>
+                <span class="ai-chat-close" id="closeChat">&times;</span>
+            </div>
+            <div class="ai-chat-body" id="chatBody">
+                <div class="ai-message bot">
+                    <i class="fas fa-robot"></i> [SYSTEM]: Initializing secure connection...
+                </div>
+                <div class="ai-message bot">
+                    <i class="fas fa-shield-alt"></i> [SYSTEM]: Authentication successful. Welcome to ABI's Cyber Hub.
+                </div>
+                <div class="ai-message bot">
+                    Hello, I'm your Cyber Assistant. I can provide information about ABI's skills, projects, and answer technical questions. How can I assist you today?
+                </div>
+                <div class="ai-message bot">
+                    Try asking about:
+                    <br>- <i class="fas fa-code"></i> Cybersecurity skills
+                    <br>- <i class="fas fa-lock"></i> Penetration testing
+                    <br>- <i class="fas fa-shield-alt"></i> Security projects
+                    <br>- <i class="fas fa-brain"></i> Ethical hacking techniques
+                    <br>- <i class="fas fa-terminal"></i> Coding challenges
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="userInput" placeholder="Enter command..." autocomplete="off">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <div class="ai-bot" id="aiBot">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="glitch" data-text="HELLO.ABI">HELLO.ABI</h1>
+        
+        <div class="hero-img-container">
+            <div class="hero-img-bg"></div>
+            <img src="abi.jpg" class="hero-img" alt="ABI's Cyber Profile" id="profileImg">
+        </div>
+        
+        <p class="hero-subtitle" id="dynamicSubtitle">
+            Cyber Security Specialist | Ethical Hacker | Penetration Tester
+        </p>
+        
+        <div>
+            <button class="cyber-button" id="aboutBtn">ABOUT ME</button>
+            <button class="cyber-button" id="contactBtn">CONTACT</button>
+            <button class="cyber-button" id="skillsBtn">SKILLS MATRIX</button>
+        </div>
+        
+        <div class="cyber-stats">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Security projects</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">PERFECT WEBSITES BUILD</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5000+hr</div>
+                <div class="stat-label">GAMES PLAYED</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4th</div>
+                <div class="stat-label">GW FREEFIRE TOURNAMENT</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <h2 class="section-title">Cyber Security Skills</h2>
+    
+    <div class="skills-container">
+        <!-- Expanded from 6 to 12 skill cards -->
+        <div class="skill-card">
+            <h3>Penetration Testing</h3>
+            <ul>
+                <li>Network penetration testing</li>
+                <li>Web application security testing</li>
+                <li>Wireless network security</li>
+                <li>Social engineering assessments</li>
+                <li>Red team operations</li>
+                <li>Vulnerability assessment</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Ethical Hacking</h3>
+            <ul>
+                <li>OWASP Top 10 exploitation</li>
+                <li>Metasploit framework</li>
+                <li>Burp Suite & OWASP ZAP</li>
+                <li>Nmap & Wireshark</li>
+                <li>Password cracking techniques</li>
+                <li>Privilege escalation</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Security Tools</h3>
+            <ul>
+                <li>Kali Linux tools suite</li>
+                <li>Custom security scripts (Python/Bash)</li>
+                <li>SIEM solutions (Splunk, ELK)</li>
+                <li>IDS/IPS evasion techniques</li>
+                <li>Malware analysis tools</li>
+                <li>Forensic investigation tools</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Secure Development</h3>
+            <ul>
+                <li>Secure coding practices</li>
+                <li>Security code reviews</li>
+                <li>DevSecOps implementation</li>
+                <li>API security testing</li>
+                <li>Container security</li>
+                <li>Cloud security best practices</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Cyber Defense</h3>
+            <ul>
+                <li>Incident response</li>
+                <li>Threat hunting</li>
+                <li>Log analysis</li>
+                <li>Security monitoring</li>
+                <li>Firewall configuration</li>
+                <li>Security policy development</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Certifications & Training</h3>
+            <ul>
+                <li>Certified Ethical Hacker (CEH)</li>
+                <li>Offensive Security Certified Professional (OSCP)</li>
+                <li>CompTIA Security+</li>
+                <li>eLearnSecurity certifications</li>
+                <li>Hack The Box challenges</li>
+                <li>TryHackMe rooms</li>
+            </ul>
+        </div>
+        
+        <!-- New skill cards added -->
+        <div class="skill-card">
+            <h3>Cloud Security</h3>
+            <ul>
+                <li>AWS Security Hardening</li>
+                <li>Azure Security Center</li>
+                <li>GCP Security Command Center</li>
+                <li>Container Security (Docker, Kubernetes)</li>
+                <li>Serverless Security</li>
+                <li>Cloud Identity & Access Management</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Malware Analysis</h3>
+            <ul>
+                <li>Static & Dynamic Analysis</li>
+                <li>Reverse Engineering</li>
+                <li>Sandbox Analysis</li>
+                <li>YARA Rule Creation</li>
+                <li>Malware Detection & Removal</li>
+                <li>Threat Intelligence Integration</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Network Security</h3>
+            <ul>
+                <li>Firewall Configuration</li>
+                <li>Intrusion Detection/Prevention</li>
+                <li>VPN & Secure Tunneling</li>
+                <li>Network Segmentation</li>
+                <li>Traffic Analysis</li>
+                <li>Zero Trust Architecture</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Programming & Scripting</h3>
+            <ul>
+                <li>Python for Security</li>
+                <li>Bash Scripting</li>
+                <li>PowerShell for Security</li>
+                <li>Web Security (HTML/JS)</li>
+                <li>Automation Scripts</li>
+                <li>Security Tool Development</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Threat Intelligence</h3>
+            <ul>
+                <li>Threat Hunting</li>
+                <li>Indicator of Compromise (IOC)</li>
+                <li>Threat Actor Profiling</li>
+                <li>Vulnerability Research</li>
+                <li>Security Information Sharing</li>
+                <li>Attack Surface Management</li>
+            </ul>
+        </div>
+        
+        <div class="skill-card">
+            <h3>Digital Forensics</h3>
+            <ul>
+                <li>Disk & Memory Forensics</li>
+                <li>Network Forensics</li>
+                <li>Mobile Device Forensics</li>
+                <li>Incident Response</li>
+                <li>Evidence Collection</li>
+                <li>Chain of Custody</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Additional Image in Skills Section -->
+    <div style="text-align: center; margin: 40px 0;">
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2340&auto=format&fit=crop" alt="Coding Environment" class="challenge-image" style="max-width: 800px; width: 90%; border: 2px solid var(--cyber-pink); box-shadow: 0 0 30px var(--cyber-pink);">
+    </div>
+    
+    <!-- New: Coding Topics Section -->
+    <div class="coding-topics">
+        <h2 class="section-title">uuummm</h2>
+        
+        <div class="topics-grid">
+            <div class="topic-card">
+                <i class="fas fa-code topic-icon"></i>
+                <h3 class="topic-title">Python Development</h3>
+                <p class="topic-description">Advanced Python scripting for security automation, tool development, and data analysis. Specialized in creating custom tools and security scanners.</p>
+            </div>
+            
+            <div class="topic-card">
+                <i class="fas fa-globe topic-icon"></i>
+                <h3 class="topic-title">Web Security</h3>
+                <p class="topic-description">Techniques and scripting for protecting websites and web applications. Specialized in preventing attacks like SQL Injection, XSS, and CSRF.</p>
+            </div>
+            
+            <div class="topic-card">
+                <i class="fas fa-server topic-icon"></i>
+                <h3 class="topic-title">Network Programming</h3>
+                <p class="topic-description">Advanced coding for communication between systems and devices. Specialized in building sockets, servers, and secure network applications.</p>
+            </div>
+            
+            <div class="topic-card">
+                <i class="fas fa-database topic-icon"></i>
+                <h3 class="topic-title">Database Security</h3>
+                <p class="topic-description">Scripting and tools for protecting databases from unauthorized access and threats. Specialized in encryption, access control, and SQL injection prevention.</p>
+            </div>
+            
+            <div class="topic-card">
+                <i class="fas fa-cloud topic-icon"></i>
+                <h3 class="topic-title">Cloud Security</h3>
+                <p class="topic-description">Security automation and tools for protecting cloud platforms and services. Specialized in identity management, encryption, and secure cloud deployment.</p>
+            </div>
+            
+            <div class="topic-card">
+                <i class="fas fa-mobile-alt topic-icon"></i>
+                <h3 class="topic-title">Mobile Security</h3>
+                <p class="topic-description">Advanced techniques for securing mobile applications and devices. Specialized in detecting malware, preventing data leaks, and securing mobile networks.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New: Security Tools Showcase -->
+    <div class="tools-showcase">
+        <h2 class="section-title">Security Tools & Technologies</h2>
+        
+        <div class="tools-grid">
+            <div class="tool-item">
+                <i class="fab fa-linux tool-icon"></i>
+                <h3 class="tool-name">Kali Linux</h3>
+                <p class="tool-desc">Penetration testing distribution with hundreds of security tools pre-installed.</p>
+            </div>
+            
+            <div class="tool-item">
+                <i class="fas fa-terminal tool-icon"></i>
+                <h3 class="tool-name">Metasploit</h3>
+                <p class="tool-desc">Vulnerability exploitation framework for developing and executing exploit code.</p>
+            </div>
+            
+            <div class="tool-item">
+                <i class="fas fa-shield-alt tool-icon"></i>
+                <h3 class="tool-name">Burp Suite</h3>
+                <p class="tool-desc">Web application security testing platform with advanced scanning capabilities.</p>
+            </div>
+            
+            <div class="tool-item">
+                <i class="fas fa-network-wired tool-icon"></i>
+                <h3 class="tool-name">Wireshark</h3>
+                <p class="tool-desc">Network protocol analyzer for troubleshooting, analysis, and development.</p>
+            </div>
+            
+            <div class="tool-item">
+                <i class="fas fa-search tool-icon"></i>
+                <h3 class="tool-name">Nmap</h3>
+                <p class="tool-desc">Network discovery and security auditing tool for network exploration.</p>
+            </div>
+            
+            <div class="tool-item">
+                <i class="fas fa-code tool-icon"></i>
+                <h3 class="tool-name">Custom Scripts</h3>
+                <p class="tool-desc">Python and Bash scripts for automating security tasks and vulnerability scanning.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Enhanced Terminal -->
+    <div class="enhanced-terminal">
+        <div class="terminal-header">
+            <div class="terminal-btn red"></div>
+            <div class="terminal-btn yellow"></div>
+            <div class="terminal-btn green"></div>
+            <div class="terminal-title">Abhi code likhna baki hai</div>
+        </div>
+        <div class="terminal-body">
+            <div class="code-line"><span class="code-comment"># Secure coding examples showcasing various security practices</span></div>
+            <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">hashlib</span></div>
+            <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">bcrypt</span></div>
+            <div class="code-line"><span class="code-keyword">from</span> <span class="code-function">cryptography.fernet</span> <span class="code-keyword">import</span> <span class="code-function">Fernet</span></div>
+            <div class="code-line"><br></div>
+            <div class="code-line"><span class="code-comment"># Secure password hashing with bcrypt</span></div>
+            <div class="code-line"><span class="code-keyword">def</span> <span class="code-function">hash_password</span>(<span class="code-function">password</span>):</div>
+            <div class="code-line">    <span class="code-keyword">return</span> <span class="code-function">bcrypt.hashpw</span>(<span class="code-function">password.encode</span>(<span class="code-string">'utf-8'</span>), <span class="code-function">bcrypt.gensalt</span>())</div>
+            <div class="code-line"><br></div>
+            <div class="code-line"><span class="code-comment"># Secure file encryption</span></div>
+            <div class="code-line"><span class="code-keyword">def</span> <span class="code-function">encrypt_file</span>(<span class="code-function">filename</span>, <span class="code-function">key</span>):</div>
+            <div class="code-line">    <span class="code-function">cipher</span> = <span class="code-function">Fernet</span>(<span class="code-function">key</span>)</div>
+            <div class="code-line">    <span class="code-keyword">with</span> <span class="code-function">open</span>(<span class="code-function">filename</span>, <span class="code-string">'rb'</span>) <span class="code-keyword">as</span> <span class="code-function">file</span>:</div>
+            <div class="code-line">        <span class="code-function">file_data</span> = <span class="code-function">file.read</span>()</div>
+            <div class="code-line">    <span class="code-function">encrypted_data</span> = <span class="code-function">cipher.encrypt</span>(<span class="code-function">file_data</span>)</div>
+            <div class="code-line">    <span class="code-keyword">with</span> <span class="code-function">open</span>(<span class="code-function">filename</span> + <span class="code-string">'.encrypted'</span>, <span class="code-string">'wb'</span>) <span class="code-keyword">as</span> <span class="code-function">file</span>:</div>
+            <div class="code-line">        <span class="code-function">file.write</span>(<span class="code-function">encrypted_data</span>)</div>
+            <div class="code-line"><br></div>
+            <div class="code-line"><span class="code-comment"># SQL injection prevention with parameterized queries</span></div>
+            <div class="code-line"><span class="code-keyword">def</span> <span class="code-function">get_user</span>(<span class="code-function">username</span>):</div>
+            <div class="code-line">    <span class="code-comment"># Using parameterized queries to prevent SQL injection</span></div>
+            <div class="code-line">    <span class="code-function">query</span> = <span class="code-string">"SELECT * FROM users WHERE username = %s"</span></div>
+            <div class="code-line">    <span class="code-function">cursor.execute</span>(<span class="code-function">query</span>, (<span class="code-function">username</span>,))</div>
+            <div class="code-line">    <span class="code-keyword">return</span> <span class="code-function">cursor.fetchone</span>()</div>
+            <div class="code-line"><br></div>
+            <div class="code-line"><span class="code-comment"># Input validation and sanitization</span></div>
+            <div class="code-line"><span class="code-keyword">def</span> <span class="code-function">sanitize_input</span>(<span class="code-function">user_input</span>):</div>
+            <div class="code-line">    <span class="code-comment"># Remove potentially dangerous characters</span></div>
+            <div class="code-line">    <span class="code-function">sanitized</span> = <span class="code-function">user_input.replace</span>(<span class="code-string">"&"</span>, <span class="code-string">"&amp;"</span>)</div>
+            <div class="code-line">    <span class="code-function">sanitized</span> = <span class="code-function">sanitized.replace</span>(<span class="code-string">"<"</span>, <span class="code-string">"&lt;"</span>)</div>
+            <div class="code-line">    <span class="code-function">sanitized</span> = <span class="code-function">sanitized.replace</span>(<span class="code-string">">"</span>, <span class="code-string">"&gt;"</span>)</div>
+            <div class="code-line">    <span class="code-keyword">return</span> <span class="code-function">sanitized</span></div>
+        </div>
+    </div>
+    
+    <!-- New: Hacking Simulator -->
+    <div class="hacking-simulator">
+        <h2 class="section-title">Interactive hacking Simulator</h2>
+        
+        <div class="simulator-container">
+            <div class="simulator-header">
+                <span>SECURITY TERMINAL v2.1</span>
+                <span class="ai-chat-close">&times;</span>
+            </div>
+            <div class="simulator-body">
+                <div class="code-line">> Initializing hacking simulation environment...</div>
+                <div class="code-line">> Loading penetration testing modules...</div>
+                <div class="code-line">> Establishing secure connection to target...</div>
+                <div class="code-line"><br></div>
+                <div class="code-line">Welcome to the interactive hacking simulator.</div>
+                <div class="code-line">Type 'help' to see available commands.</div>
+                <div class="code-line"><br></div>
+                <div class="code-line" id="command-output"></div>
+            </div>
+            <div class="simulator-command">
+                <span class="command-prefix">user@cyber-terminal:~$</span>
+                <input type="text" class="simulator-input" id="simulator-input" placeholder="Type command here...">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Code Example Section -->
+    <h2 class="section-title">Security Scripts</h2>
+    
+    <div class="code-terminal">
+        <div class="terminal-header">
+            <div class="terminal-btn red"></div>
+            <div class="terminal-btn yellow"></div>
+            <div class="terminal-btn green"></div>
+            <div class="terminal-title">NETWORK_SCANNER.py</div>
+        </div>
+        <div class="terminal-body">
+            <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">socket</span></div>
+            <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">subprocess</span></div>
+            <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">sys</span></div>
+            <div class="code-line"><span class="code-keyword">from</span> <span class="code-function">datetime</span> <span class="code-keyword">import</span> <span class="code-function">datetime</span></div>
+            <div class="code-line"><br></div>
+            <div class="code-line"><span class="code-comment"># Advanced network scanner with logging</span></div>
+            <div class="code-line"><span class="code-keyword">def</span> <span class="code-function">scan_ports</span>(<span class="code-function">target</span>, <span class="code-function">start_port</span>, <span class="code-function">end_port</span>):</div>
+            <div class="code-line">    <span class="code-keyword">try</span>:</div>
+            <div class="code-line">        <span class="code-function">start_time</span> = <span class="code-function">datetime.now</span>()</div>
+            <div class="code-line">        <span class="key word">print</span>(<span class="code-string">f"\nScanning target {target} from port {start_port} to {end_port}"</span>)</div>
+            <div class="code-line">        <span class="code-keyword">print</span>(<span class="code-string">"Time started:"</span>, <span class="code-function">start_time</span>)</div>
+            <div class="code-line">        </div>
+            <div class="code-line">        <span class="code-keyword">for</span> <span class="code-function">port</span> <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-function">start_port</span>, <span class="code-function">end_port</span> + <span class="code-number">1</span>):</div>
+            <div class="code-line">            <span class="code-function">sock</span> = <span class="code-function">socket.socket</span>(<span class="code-function">socket.AF_INET</span>, <span class="code-function">socket.SOCK_STREAM</span>)</div>
+            <div class="code-line">            <span class="code-function">sock.settimeout</span>(<span class="code-number">1</span>)</div>
+            <div class="code-line">            <span class="code-function">result</span> = <span class="code-function">sock.connect_ex</span>((<span class="code-function">target</span>, <span class="code-function">port</span>))</div>
+            <div class="code-line">            <span class="code-keyword">if</span> <span class="code-function">result</span> == <span class="code-number">0</span>:</div>
+            <div class="code-line">                <span class="code-keyword">print</span>(<span class="code-string">f"[+] Port {port}: OPEN"</span>)</div>
+            <div class="code-line">            <span class="code-function">sock.close</span>()</div>
+            <div class="code-line">            </div>
+            <div class="code-line">        <span class="code-function">end_time</span> = <span class="code-function">datetime.now</span>()</div>
+            <div class="code-line">        <span class="code-keyword">print</span>(<span class="code-string">"\nScan completed in:"</span>, <span class="code-function">end_time</span> - <span class="code-function">start_time</span>)</div>
+            <div class="code-line">    <span class="code-keyword">except</span> <span class="code-function">socket.error</span>:</div>
+            <div class="code-line">        <span class="code-keyword">print</span>(<span class="code-string">"[!] Couldn't connect to server"</span>)</div>
+            <div class="code-line">        <span class="code-function">sys.exit</span>()</div>
+            <div class="code-line"><br></div>
+            <div class="code-line"><span class="code-comment"># Example usage with error handling</span></div>
+            <div class="code-line"><span class="code-keyword">if</span> <span class="code-function">__name__</span> == <span class="code-string">"__main__"</span>:</div>
+            <div class="code-line">    <span class="code-keyword">try</span>:</div>
+            <div class="code-line">        <span class="code-function">target</span> = <span class="code-function">input</span>(<span class="code-string">"Enter target IP: "</span>)</div>
+            <div class="code-line">        <span class="code-function">start_port</span> = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"Enter start port: "</span>))</div>
+            <div class="code-line">        <span class="code-function">end_port</span> = <span class="code-function">int</span>(<span class="code-function">input</span>(<span class="code-string">"Enter end port: "</span>))</div>
+            <div class="code-line">        <span class="code-keyword">print</span>(<span class="code-string">f"\nScanning {target}..."</span>)</div>
+            <div class="code-line">        <span class="code-function">scan_ports</span>(<span class="code-function">target</span>, <span class="code-function">start_port</span>, <span class="code-function">end_port</span>)</div>
+            <div class="code-line">    <span class="code-keyword">except</span> <span class="code-function">ValueError</span>:</div>
+            <div class="code-line">        <span class="code-keyword">print</span>(<span class="code-string">"[!] Invalid port number entered"</span>)</div>
+            <div class="code-line">    <span class="code-keyword">except</span> <span class="code-function">KeyboardInterrupt</span>:</div>
+            <div class="code-line">        <span class="code-keyword">print</span>(<span class="code-string">"\n[!] Scan aborted by user"</span>)</div>
+        </div>
+    </div>
+    
+    <!-- Command Line Interface -->
+    <div class="command-line">
+        <div class="command-line-header">
+            <i class="fas fa-terminal"></i> CYBER COMMAND LINE
+        </div>
+        <div class="command-line-input">
+            <span class="command-prompt">user@cyberhub:~$</span>
+            <input type="text" class="command-input" value="whoami" readonly>
+        </div>
+        <div class="command-output">
+            abi-cyber<br>
+            penetration-tester<br>
+            security-researcher<br>
+            cyber-warrior
+        </div>
+    </div>
+    
+    <!-- Skill Meter Section -->
+    <div class="cyber-console">
+        <div class="console-header">
+            <i class="fas fa-chart-line"></i> SECURITY METRICS
+        </div>
+        <div class="console-content">
+            <div class="skill-meter">
+                <div class="skill-name">
+                    <span>Penetration Testing</span>
+                    <span>92%</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 92%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-meter">
+                <div class="skill-name">
+                    <span>Web Security</span>
+                    <span>88%</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 88%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-meter">
+                <div class="skill-name">
+                    <span>Network Security</span>
+                    <span>85%</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 85%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-meter">
+                <div class="skill-name">
+                    <span>Digital Forensics</span>
+                    <span>78%</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 78%;"></div>
+                </div>
+            </div>
+            
+            <div class="skill-meter">
+                <div class="skill-name">
+                    <span>Malware Analysis</span>
+                    <span>82%</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 82%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New: Cyber Threat Map -->
+    <div class="threat-map">
+        <h2 class="section-title">Live Cyber Threat Map</h2>
+        
+        <div class="map-container">
+            <div class="map-header">
+                <i class="fas fa-globe-americas"></i> GLOBAL THREAT MONITOR
+            </div>
+            <div class="map-visual" id="threat-map">
+                <!-- JavaScript will generate nodes and connections here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cyber Slideshow Section -->
+    <h2 class="section-title">Security Portfolio</h2>
+    
+    <div class="cyber-slideshow">
+        <div class="slideshow-container" id="slideshow">
+            <div class="slide">
+                <h2>SECURITY PROFILE</h2>
+                <div class="slide-content">
+                    <p>ABI is a certified cybersecurity specialist and ethical hacker with extensive experience in penetration testing, vulnerability assessment, and security research. Specializing in identifying and mitigating security risks across various platforms and networks.</p>
+                    
+                    <h3>Core Competencies:</h3>
+                    <ul>
+                        <li><strong>Offensive Security:</strong> Conducted 50+ penetration tests for various organizations</li>
+                        <li><strong>Defensive Strategies:</strong> Developed security policies and incident response plans</li>
+                        <li><strong>Technical Expertise:</strong> Deep knowledge of security tools and frameworks</li>
+                        <li><strong>Security Research:</strong> Published findings on new vulnerabilities</li>
+                        <li><strong>Continuous Learning:</strong> Regularly participates in CTF challenges and security conferences</li>
+                    </ul>
+                    
+                    <p style="text-align: center; font-style: italic; color: var(--cyber-pink);">
+                        "In cybersecurity, I am both the attacker and the defender - understanding both sides to build better protection."
+                    </p>
+                </div>
+            </div>
+            
+            <div class="slide">
+                <h2>SECURITY JOURNEY</h2>
+                <div class="slide-content">
+                    <p>The path to becoming a security expert involved rigorous training, certifications, and hands-on experience with real-world security challenges.</p>
+                    
+                    <h3>Key Milestones:</h3>
+                    <ul>
+                        <li><strong>2024:</strong> Earned Certified Ethical Hacker (CEH) certification</li>
+                        <li><strong>2024:</strong> Completed OSCP certification with honors</li>
+                        <li><strong>2024:</strong> Conducted first professional penetration test</li>
+                        <li><strong>2025:</strong> Developed custom security tools for vulnerability scanning</li>
+                        <li><strong>2025:</strong> Founded cybersecurity research group</li>
+                        <li><strong>2025:</strong> Presented at international security conferences</li>
+                    </ul>
+                    
+                    <h3>Current Focus:</h3>
+                    <p>Developing advanced penetration testing methodologies while researching emerging threats in cloud security and IoT devices.</p>
+                </div>
+            </div>
+            
+            <div class="slide">
+                <h2>SECURITY METHODOLOGY</h2>
+                <div class="slide-content">
+                    <p>Following a structured approach to security testing ensures comprehensive coverage and reliable results.</p>
+                    
+                    <h3>Testing Framework:</h3>
+                    <ul>
+                        <li><strong>Reconnaissance:</strong> Information gathering and footprinting</li>
+                        <li><strong>Scanning:</strong> Identifying live hosts and services</li>
+                        <li><strong>Enumeration:</strong> Extracting detailed information</li>
+                        <li><strong>Vulnerability Assessment:</strong> Identifying potential weaknesses</li>
+                        <li><strong>Exploitation:</strong> Attempting to exploit vulnerabilities</li>
+                        <li><strong>Post-Exploitation:</strong> Maintaining access and pivoting</li>
+                        <li><strong>Reporting:</strong> Documenting findings and recommendations</li>
+                    </ul>
+                    
+                    <h3>Tools of the Trade:</h3>
+                    <ul>
+                        <li>Kali Linux toolset</li>
+                        <li>Metasploit Framework</li>
+                        <li>Burp Suite Professional</li>
+                        <li>Nmap and Wireshark</li>
+                        <li>Custom Python scripts</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="slide">
+                <h2>SECURITY PHILOSOPHY</h2>
+                <div class="slide-content">
+                    <p>Cybersecurity is not just about technology - it's about understanding human behavior, organizational processes, and the evolving threat landscape.</p>
+                    
+                    <h3>Core Principles:</h3>
+                    <ul>
+                        <li><strong>Defense in Depth:</strong> Implementing multiple layers of security controls</li>
+                        <li><strong>Least Privilege:</strong> Restricting access rights to only what's necessary</li>
+                        <li><strong>Assume Breach:</strong> Designing systems with the assumption they will be compromised</li>
+                        <li><strong>Continuous Monitoring:</strong> Constantly watching for suspicious activities</li>
+                        <li><strong>Education & Awareness:</strong> Training users to recognize and avoid threats</li>
+                    </ul>
+                    
+                    <h3>Future Vision:</h3>
+                    <p>Developing AI-powered security systems that can predict and prevent attacks before they happen, creating self-healing networks that automatically respond to threats.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide-nav prev" onclick="moveSlide(-1)">❮</div>
+        <div class="slide-nav next" onclick="moveSlide(1)">❯</div>
+        
+        <div class="slide-indicators">
+            <div class="indicator active" onclick="goToSlide(0)"></div>
+            <div class="indicator" onclick="goToSlide(1)"></div>
+            <div class="indicator" onclick="goToSlide(2)"></div>
+            <div class="indicator" onclick="goToSlide(3)"></div>
+        </div>
+    </div>
+    
+    <!-- Cyber Timeline -->
+    <h2 class="section-title">Security Timeline</h2>
+    
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date"><i class="fas fa-code"></i> 2024 - First Security Audit</div>
+                <p>Conducted first professional security audit for a small business, identifying critical vulnerabilities in their web application.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date"><i class="fas fa-lock"></i> 2024 - CEH Certification</div>
+                <p>Earned Certified Ethical Hacker certification, validating skills in penetration testing and vulnerability assessment.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date"><i class="fas fa-shield-alt"></i> 2025 - OSCP Certification</div>
+                <p>Completed Offensive Security Certified Professional certification with honors, demonstrating advanced penetration testing skills.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date"><i class="fas fa-bug"></i> 2025 - Vulnerability Research</div>
+                <p>Discovered and responsibly disclosed critical vulnerabilities in popular web frameworks, earning recognition from security community.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date"><i class="fas fa-chalkboard-teacher"></i> 2025 - Security Training</div>
+                <p>Began conducting security awareness training for organizations, helping employees recognize and prevent security threats.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <div class="timeline-date"><i class="fas fa-users"></i> 2025 - Security Community</div>
+                <p>Founded cybersecurity research group to collaborate on security projects and share knowledge with other professionals.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New: Cyber Achievements -->
+    <div class="achievements">
+        <h2 class="section-title">Cyber Security Achievements</h2>
+        
+        <div class="badges-container">
+            <div class="badge">
+                <i class="fas fa-shield-alt"></i>
+                <div class="badge-tooltip">Certified Ethical Hacker</div>
+            </div>
+            
+            <div class="badge">
+                <i class="fas fa-skull"></i>
+                <div class="badge-tooltip">OSCP Certification</div>
+            </div>
+            
+            <div class="badge">
+                <i class="fas fa-trophy"></i>
+                <div class="badge-tooltip">CTF Competition Winner</div>
+            </div>
+            
+            <div class="badge">
+                <i class="fas fa-bug"></i>
+                <div class="badge-tooltip">Vulnerability Discovery</div>
+            </div>
+            
+            <div class="badge">
+                <i class="fas fa-code"></i>
+                <div class="badge-tooltip">Security Tool Development</div>
+            </div>
+            
+            <div class="badge">
+                <i class="fas fa-book"></i>
+                <div class="badge-tooltip">Security Research Publication</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cyber Projects -->
+    <h2 class="section-title">Security Projects</h2>
+    
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-image" style="background: linear-gradient(45deg, #00dbde, #fc00ff);">
+                SECURE SCAN
+            </div>
+            <div class="project-info">
+                <h3 class="project-title">Vulnerability Scanner</h3>
+                <p class="project-description">Advanced vulnerability scanner that identifies security weaknesses in networks and web applications with detailed reporting.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Nmap</span>
+                    <span class="tech-tag">OWASP ZAP</span>
+                    <span class="tech-tag">Django</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">Demo</a>
+                    <a href="#" class="project-link">Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-image" style="background: linear-gradient(45deg, #fbc2eb, #a6c1ee);">
+                THREAT MON
+            </div>
+            <div class="project-info">
+                <h3 class="project-title">Threat Monitoring System</h3>
+                <p class="project-description">Real-time threat monitoring dashboard that aggregates security events from multiple sources and provides actionable intelligence.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">ELK Stack</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Kibana</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">SIEM</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">Demo</a>
+                    <a href="#" class="project-link">Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-image" style="background: linear-gradient(45deg, #84fab0, #8fd3f4);">
+                PASS VAULT
+            </div>
+            <div class="project-info">
+                <h3 class="project-title">Encrypted Password Manager</h3>
+                <p class="project-description">Secure password manager with military-grade encryption, two-factor authentication, and breach monitoring.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">AES-256</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">MongoDB</span>
+                    <span class="tech-tag">2FA</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">Demo</a>
+                    <a href="#" class="project-link">Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-image" style="background: linear-gradient(45deg, #a18cd1, #fbc2eb);">
+                MALWARE LAB
+            </div>
+            <div class="project-info">
+                <h3 class="project-title">Malware Analysis Sandbox</h3>
+                <p class="project-description">Secure environment for analyzing malware behavior with automated reporting and threat intelligence integration.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Cuckoo Sandbox</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">YARA</span>
+                    <span class="tech-tag">VirusTotal API</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">Demo</a>
+                    <a href="#" class="project-link">Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-image" style="background: linear-gradient(45deg, #ff9a9e, #fad0c4);">
+                RED TEAM
+            </div>
+            <div class="project-info">
+                <h3 class="project-title">Red Team Toolkit</h3>
+                <p class="project-description">Custom collection of tools and scripts for red team operations, including persistence mechanisms and evasion techniques.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Powershell</span>
+                    <span class="tech-tag">C#</span>
+                    <span class="tech-tag">Metasploit</span>
+                    <span class="tech-tag">C2 Frameworks</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">Demo</a>
+                    <a href="#" class="project-link">Code</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="project-card">
+            <div class="project-image" style="background: linear-gradient(45deg, #f6d365, #fda085);">
+                SEC EDU
+            </div>
+            <div class="project-info">
+                <h3 class="project-title">Security Training Platform</h3>
+                <p class="project-description">Interactive platform for security training with hands-on labs, CTF challenges, and progress tracking.</p>
+                <div class="project-tech">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Kubernetes</span>
+                    <span class="tech-tag">CTFd</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="project-link">Demo</a>
+                    <a href="#" class="project-link">Code</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Video Section -->
+    <h2 class="section-title">Security Demos</h2>
+    
+    <div class="video-section">
+        <div class="video-container">
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="video.mp4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="video-overlay"></div>
+                    <div class="video-play-btn" onclick="playVideo('video1')">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Penetration Testing Demo</h3>
+                    <p class="video-description">Watch a demonstration of a complete penetration test from reconnaissance to exploitation and reporting.</p>
+                </div>
+            </div>
+            
+            <div class="video-card">
+                <div class="video-wrapper">
+                    <iframe src="abi.mp4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="video-overlay"></div>
+                    <div class="video-play-btn" onclick="playVideo('video2')">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">Security Tool Development</h3>
+                    <p class="video-description">See how custom security tools are developed to automate vulnerability scanning and reporting.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Coding Challenge Section -->
+    <div class="coding-section" id="coding">
+        <h2 class="section-title">Coding Challenges</h2>
+        
+        <div class="coding-challenge">
+            <div class="challenge-header">
+                <h3 class="challenge-title">CYBER SECURITY CHALLENGES</h3>
+                <p class="challenge-description">Test your skills with these practical cybersecurity challenges. Each challenge is designed to simulate real-world scenarios that security professionals face.</p>
+            </div>
+            
+            <div class="challenge-tabs">
+                <div class="challenge-tab active" onclick="openChallenge(event, 'challenge1')">Challenge 1</div>
+                <div class="challenge-tab" onclick="openChallenge(event, 'challenge2')">Challenge 2</div>
+                <div class="challenge-tab" onclick="openChallenge(event, 'challenge3')">Challenge 3</div>
+            </div>
+            
+            <div id="challenge1" class="challenge-content active">
+                <h4>Password Cracker</h4>
+                <p>Write a Python script that can crack MD5 hashed passwords using a dictionary attack. The script should:</p>
+                <ul>
+                    <li>Accept a file containing MD5 hashes</li>
+                    <li>Use a wordlist to attempt to find matching passwords</li>
+                    <li>Output the cracked passwords with their corresponding hashes</li>
+                    <li>Implement multithreading for faster cracking</li>
+                </ul>
+                
+                <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=2340&auto=format&fit=crop" alt="Coding Challenge" class="challenge-image">
+                
+                <div class="code-terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-btn red"></div>
+                        <div class="terminal-btn yellow"></div>
+                        <div class="terminal-btn green"></div>
+                        <div class="terminal-title">PASSWORD_CRACKER.py</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">hashlib</span></div>
+                        <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">threading</span></div>
+                        <div class="code-line"><br></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Implement dictionary attack</span></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Add multithreading support</span></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Create results output</span></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="challenge2" class="challenge-content">
+                <h4>Port Scanner</h4>
+                <p>Create a network port scanner that can:</p>
+                <ul>
+                    <li>Scan a range of IP addresses</li>
+                    <li>Check for open ports within a specified range</li>
+                    <li>Identify services running on open ports</li>
+                    <li>Output results in a clean, organized format</li>
+                    <li>Implement rate limiting to avoid detection</li>
+                </ul>
+                
+                <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=2340&auto=format&fit=crop" alt="Network Scanning" class="challenge-image">
+                
+                <div class="code-terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-btn red"></div>
+                        <div class="terminal-btn yellow"></div>
+                        <div class="terminal-btn green"></div>
+                        <div class="terminal-title">PORT_SCANNER.py</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">socket</span></div>
+                        <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">concurrent.futures</span></div>
+                        <div class="code-line"><br></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Implement IP range scanning</span></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Add service detection</span></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Create rate limiting</span></div>
+                    </div>
+                </div>
+            </div>
+        
+            <div id="challenge3" class="challenge-content">
+                <h4>Web Vulnerability Scanner</h4>
+                <p>Develop a web application vulnerability scanner that can detect common security issues:</p>
+                <ul>
+                    <li>SQL Injection vulnerabilities</li>
+                    <li>Cross-Site Scripting (XSS) flaws</li>
+                    <li>Cross-Site Request Forgery (CSRF) issues</li>
+                    <li>Security misconfigurations</li>
+                    <li>Generate detailed security reports</li>
+                </ul>
+                
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2340&auto=format&fit=crop" alt="Web Security" class="challenge-image">
+                
+                <div class="code-terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-btn red"></div>
+                        <div class="terminal-btn yellow"></div>
+                        <div class="terminal-btn green"></div>
+                        <div class="terminal-title">WEB_SCANNER.py</div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="code-line"><span class="code-keyword">import</span> <span class="code-function">requests</span></div>
+                        <div class="code-line"><span class="code-keyword">from</span> <span class="code-function">bs4</span> <span class="code-keyword">import</span> <span class="code-function">BeautifulSoup</span></div>
+                        <div class="code-line"><br></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Implement SQLi detection</span></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Add XSS payload testing</span></div>
+                        <div class="code-line"><span class="code-comment"># TODO: Create report generator</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cyber Footer -->
+    <footer class="cyber-footer">
+        <div class="footer-logo">____ABI____</div>
+        <p class="footer-slogan">
+            "Security is not a product, but a process. It's about managing risk through continuous assessment, monitoring, and improvement."
+        </p>
+        
+        <div class="social-links">
+      <a href="https://www.instagram.com/osp_abi" target="_blank" class="social-link fa fa-instagram"></a>
+
+            <a href="#" class="social-link github">
+
+            <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="social-link linkedin">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="#" class="social-link twitter">
+                <i class="fab fa-twitter"></i>
+            </a>
+        </div>
+        
+        <div class="footer-nav">
+            <a href="#" class="footer-nav-link">Home</a>
+            <a href="#skills" class="footer-nav-link">Skills</a>
+            <a href="#projects" class="footer-nav-link">Projects</a>
+            <a href="#journey" class="footer-nav-link">Journey</a>
+            <a href="#coding" class="footer-nav-link">Challenges</a>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 ABI | Cyber Security Specialist | All Systems Secured
+        </div>
+    </footer>
+    
+    <!-- Cyber Modal -->
+    <div class="modal" id="cyberModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 style="color: var(--cyber-yellow); text-align: center; font-family: 'Cyberpunk', sans-serif;">SECURITY PROFILE ANALYSIS</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--neon-blue); border-bottom: 2px solid var(--neon-blue); padding-bottom: 10px; font-family: 'Cyberpunk', sans-serif;">SECURITY METRICS</h3>
+                    <ul style="color: var(--matrix-green); line-height: 1.8; list-style-type: none; padding-left: 0;">
+                        <li><i class="fas fa-shield-alt" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Penetration Tests:</strong> 50+ completed</li>
+                        <li><i class="fas fa-bug" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Vulnerabilities Found:</strong> 100+</li>
+                        <li><i class="fas fa-certificate" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Security Certifications:</strong> CEH, OSCP, Security+</li>
+                        <li><i class="fas fa-code" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Security Tools Developed:</strong> 15+</li>
+                        <li><i class="fas fa-graduation-cap" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Security Training:</strong> 500+ hours</li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--neon-blue); border-bottom: 2px solid var(--neon-blue); padding-bottom: 10px; font-family: 'Cyberpunk', sans-serif;">SYSTEM ANALYSIS</h3>
+                    <ul style="color: var(--matrix-green); line-height: 1.8; list-style-type: none; padding-left: 0;">
+                        <li><i class="fas fa-brain" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Problem Solving:</strong> 98% efficiency</li>
+                        <li><i class="fas fa-lock" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Security Knowledge:</strong> Level 4 encryption</li>
+                        <li><i class="fas fa-tools" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Tool Proficiency:</strong> Expert level</li>
+                        <li><i class="fas fa-fire" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Determination:</strong> Maximum level</li>
+                        <li><i class="fas fa-infinity" style="color: var(--cyber-pink); margin-right: 10px;"></i> <strong>Learning Capacity:</strong> Unlimited</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="cyber-button" id="closeModalBtn">CLOSE ANALYSIS</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Skills Matrix Modal -->
+    <div class="modal" id="skillsModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeSkillsModal">&times;</span>
+            <h2 style="color: var(--cyber-yellow); text-align: center; font-family: 'Cyberpunk', sans-serif;">SECURITY SKILLS MATRIX</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 30px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--neon-blue); border-bottom: 2px solid var(--neon-blue); padding-bottom: 10px; font-family: 'Cyberpunk', sans-serif;">OFFENSIVE SECURITY</h3>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Penetration Testing</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Web App Security</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Network Exploitation</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Social Engineering</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <h3 style="color: var(--neon-blue); border-bottom: 2px solid var(--neon-blue); padding-bottom: 10px; font-family: 'Cyberpunk', sans-serif;">DEFENSIVE SECURITY</h3>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Incident Response</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Security Monitoring</span>
+                            <span>82%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 82%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Forensic Analysis</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-meter">
+                        <div class="skill-name">
+                            <span>Security Architecture</span>
+                            <span>83%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div class="meter-fill" style="width: 83%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="color: var(--cyber-pink); border-bottom: 2px solid var(--cyber-pink); padding-bottom: 10px; font-family: 'Cyberpunk', sans-serif;">CURRENTLY LEARNING</h3>
+                <div style="display: flex; flex-wrap: wrap; margin-top: 15px;">
+                    <span class="cyber-badge">Cloud Security</span>
+                    <span class="cyber-badge">IoT Hacking</span>
+                    <span class="cyber-badge">AI Security</span>
+                    <span class="cyber-badge">Blockchain Security</span>
+                    <span class="cyber-badge">Threat Intelligence</span>
+                    <span class="cyber-badge">Zero Trust</span>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="cyber-button" id="closeSkillsModalBtn">CLOSE MATRIX</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create binary rain effect
+        function createBinaryRain() {
+            const binaryContainer = document.getElementById('binaryRain');
+            const columnCount = 30;
+            
+            for (let i = 0; i < columnCount; i++) {
+                const column = document.createElement('div');
+                column.classList.add('binary-column');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 10 + Math.random() * 20;
+                
+                column.style.left = `${posX}%`;
+                column.style.animationDelay = `${delay}s`;
+                column.style.animationDuration = `${duration}s`;
+                
+                // Generate random binary
+                let binaryText = '';
+                const lineCount = 30;
+                for (let j = 0; j < lineCount; j++) {
+                    binaryText += Math.round(Math.random()) + '\n';
+                }
+                
+                column.textContent = binaryText;
+                binaryContainer.appendChild(column);
+            }
+        }
+        
+        // Create data stream effect
+        function createDataStream() {
+            const dataContainer = document.getElementById('dataStream');
+            const nodeCount = 50;
+            
+            for (let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.classList.add('data-node');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = 5 + Math.random() * 10;
+                const size = 2 + Math.random() * 5;
+                
+                node.style.left = `${posX}%`;
+                node.style.animationDelay = `${delay}s`;
+                node.style.animationDuration = `${duration}s`;
+                node.style.width = `${size}px`;
+                node.style.height = `${size}px`;
+                
+                dataContainer.appendChild(node);
+            }
+        }
+        
+        // Create shooting stars
+        function createShootingStars() {
+            const spaceBg = document.querySelector('.space-bg');
+            
+            function createStar() {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 1 + Math.random() * 2;
+                
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                spaceBg.appendChild(star);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    star.remove();
+                }, delay * 1000 + duration * 1000);
+            }
+            
+            // Create initial stars
+            for (let i = 0; i < 5; i++) {
+                createStar();
+            }
+            
+            // Create new stars periodically
+            setInterval(createStar, 2000);
+        }
+        
+        // Create particle network
+        function createParticleNetwork() {
+            const particleContainer = document.getElementById('particleNetwork');
+            const particleCount = 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random position
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = 10 + Math.random() * 20;
+                const size = 1 + Math.random() * 3;
+                
+                // Random color from cyber palette
+                const colors = [
+                    'var(--neon-blue)',
+                    'var(--cyber-pink)',
+                    'var(--matrix-green)',
+                    'var(--cyber-yellow)',
+                    'var(--neon-purple)'
+                ];
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = randomColor;
+                
+                particleContainer.appendChild(particle);
+            }
+        }
+        
+        // Create threat map visualization
+        function createThreatMap() {
+            const threatMap = document.getElementById('threat-map');
+            const nodeCount = 15;
+            const nodes = [];
+            
+            // Create nodes
+            for (let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.classList.add('map-node');
+                
+                // Random position within container
+                const posX = 20 + Math.random() * 60;
+                const posY = 20 + Math.random() * 60;
+                const delay = Math.random() * 2;
+                
+                node.style.left = `${posX}%`;
+                node.style.top = `${posY}%`;
+                node.style.animationDelay = `${delay}s`;
+                
+                threatMap.appendChild(node);
+                nodes.push({element: node, x: posX, y: posY});
+            }
+            
+            // Create connections between some nodes
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    // Random chance to create a connection
+                    if (Math.random() > 0.7) {
+                        const node1 = nodes[i];
+                        const node2 = nodes[j];
+                        
+                        const connection = document.createElement('div');
+                        connection.classList.add('map-connection');
+                        
+                        // Calculate distance and angle between nodes
+                        const dx = node2.x - node1.x;
+                        const dy = node2.y - node1.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                        
+                        connection.style.width = `${distance}%`;
+                        connection.style.left = `${node1.x}%`;
+                        connection.style.top = `${node1.y}%`;
+                        connection.style.transform = `rotate(${angle}deg)`;
+                        
+                        threatMap.appendChild(connection);
+                    }
+                }
+            }
+        }
+        
+        // Hacking simulator functionality
+        function setupHackingSimulator() {
+            const simulatorInput = document.getElementById('simulator-input');
+            const commandOutput = document.getElementById('command-output');
+            
+            const commands = {
+                'help': 'Available commands: help, scan, exploit, analyze, clear',
+                'scan': 'Initiating network scan...\n> Found 3 vulnerable hosts',
+                'exploit': 'Attempting exploitation...\n> Vulnerability successfully exploited',
+                'analyze': 'Analyzing system...\n> 5 potential security issues detected',
+                'clear': () => { commandOutput.innerHTML = ''; return 'Terminal cleared.'; }
+            };
+            
+            simulatorInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const command = simulatorInput.value.trim().toLowerCase();
+                    simulatorInput.value = '';
+                    
+                    let response = 'Command not recognized. Type "help" for available commands.';
+                    
+                    if (commands[command]) {
+                        response = typeof commands[command] === 'function' 
+                            ? commands[command]() 
+                            : commands[command];
+                    }
+                    
+                    const newOutput = document.createElement('div');
+                    newOutput.classList.add('code-line');
+                    newOutput.textContent = '> ' + response;
+                    
+                    commandOutput.appendChild(newOutput);
+                    commandOutput.scrollTop = commandOutput.scrollHeight;
+                }
+            });
+        }
+        
+        // Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const slideshow = document.querySelector('.slideshow-container');
+        let slideInterval = setInterval(nextSlide, 5000);
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlideshow();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlideshow();
+        }
+        
+        function moveSlide(n) {
+            clearInterval(slideInterval);
+            currentSlide = (currentSlide + n + slides.length) % slides.length;
+            updateSlideshow();
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        function goToSlide(n) {
+            clearInterval(slideInterval);
+            currentSlide = n;
+            updateSlideshow();
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+        
+        function updateSlideshow() {
+            slideshow.style.transform = `translateX(-${currentSlide * 25}%)`;
+            
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        // Pause on hover
+        const slideshowContainer = document.querySelector('.cyber-slideshow');
+        slideshowContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        slideshowContainer.addEventListener('mouseleave', () => {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 5000);
+        });
+        
+        // Modal functionality
+        const modal = document.getElementById('cyberModal');
+        const aboutBtn = document.getElementById('aboutBtn');
+        const closeModal = document.getElementById('closeModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        aboutBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Skills Modal functionality
+        const skillsModal = document.getElementById('skillsModal');
+        const skillsBtn = document.getElementById('skillsBtn');
+        const closeSkillsModal = document.getElementById('closeSkillsModal');
+        const closeSkillsModalBtn = document.getElementById('closeSkillsModalBtn');
+        
+        skillsBtn.addEventListener('click', () => {
+            skillsModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeSkillsModal.addEventListener('click', () => {
+            skillsModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        closeSkillsModalBtn.addEventListener('click', () => {
+            skillsModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Contact button
+        const contactBtn = document.getElementById('contactBtn');
+        contactBtn.addEventListener('click', () => {
+            document.getElementById('coding').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Profile image click effect
+        const profileImg = document.getElementById('profileImg');
+        const hackingEffect = document.getElementById('hackingEffect');
+        
+        profileImg.addEventListener('click', () => {
+            hackingEffect.style.opacity = '0.1';
+            setTimeout(() => {
+                hackingEffect.style.opacity = '0';
+            }, 500);
+        });
+        
+        // Video play function
+        function playVideo(videoId) {
+            const iframe = document.getElementById(videoId);
+            const videoUrl = iframe.src + "&autoplay=1";
+            iframe.src = videoUrl;
+        }
+        
+        // Dynamic subtitle changer
+        const subtitleTexts = [
+            "Cyber Security Specialist | Ethical Hacker | Penetration Tester",
+            "White Hat Hacker | Security Researcher | Bug Bounty Hunter",
+            "Network Security Expert | Vulnerability Assessor | Red Teamer",
+            "Security Consultant | Threat Analyst | Digital Forensics"
+        ];
+        
+        function rotateSubtitle() {
+            const subtitle = document.getElementById('dynamicSubtitle');
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % subtitleTexts.length;
+                subtitle.textContent = subtitleTexts[currentIndex];
+            }, 3000);
+        }
+        
+        // AI Assistant functionality
+        const aiBot = document.getElementById('aiBot');
+        const aiChat = document.getElementById('aiChat');
+        const closeChat = document.getElementById('closeChat');
+        const chatBody = document.getElementById('chatBody');
+        const userInput = document.getElementById('userInput');
+        const sendMessage = document.getElementById('sendMessage');
+        const aiLoading = document.getElementById('aiLoading');
+        const loadingBar = document.getElementById('loadingBar');
+        
+        let chatOpen = false;
+        
+        // Toggle chat window with loading animation
+        aiBot.addEventListener('click', () => {
+            if (!chatOpen) {
+                // Show loading animation
+                aiLoading.classList.add('active');
+                
+                // Animate loading bar
+                let progress = 0;
+                const loadingInterval = setInterval(() => {
+                    progress += 5;
+                    loadingBar.style.width = `${progress}%`;
+                    
+                    if (progress >= 100) {
+                        clearInterval(loadingInterval);
+                        aiLoading.classList.remove('active');
+                        chatOpen = true;
+                        aiChat.style.display = 'block';
+                        userInput.focus();
+                    }
+                }, 50);
+            } else {
+                chatOpen = false;
+                aiChat.style.display = 'none';
+            }
+        });
+        
+        closeChat.addEventListener('click', () => {
+            chatOpen = false;
+            aiChat.style.display = 'none';
+        });
+        
+        // Send message function
+        function sendUserMessage() {
+            const message = userInput.value.trim();
+            if (message) {
+                // Add user message to chat
+                addMessage(message, 'user');
+                userInput.value = '';
+                
+                // Show typing indicator
+                showTypingIndicator();
+                
+                // Simulate bot response after delay
+                setTimeout(() => {
+                    // Remove typing indicator
+                    removeTypingIndicator();
+                    
+                    // Generate and add bot response
+                    const botResponse = generateBotResponse(message);
+                    addMessage(botResponse, 'bot');
+                    
+                    // Scroll to bottom
+                    chatBody.scrollTop = chatBody.scrollHeight;
+                }, 1500);
+            }
+        }
+        
+        // Send message on button click or Enter key
+        sendMessage.addEventListener('click', sendUserMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendUserMessage();
+            }
+        });
+        
+        // Add message to chat
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('ai-message', sender);
+            
+            if (sender === 'bot') {
+                // Add icon for bot messages
+                const icon = document.createElement('i');
+                icon.classList.add('fas', sender === 'bot' ? 'fa-robot' : 'fa-user');
+                messageDiv.prepend(icon);
+                messageDiv.innerHTML += ' ' + text;
+            } else {
+                messageDiv.textContent = text;
+            }
+            
+            chatBody.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+        
+        // Show typing indicator
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('typing-indicator');
+            typingDiv.id = 'typingIndicator';
+            
+            for (let i = 0; i < 3; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('typing-dot');
+                typingDiv.appendChild(dot);
+            }
+            
+            chatBody.appendChild(typingDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+        
+        // Remove typing indicator
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+        
+        // Generate bot response with enhanced knowledge
+        function generateBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Greetings
+            if (lowerMessage.includes('hi') || lowerMessage.includes('hello') || lowerMessage.includes('hey')) {
+                return "Greetings, user. How can I assist you today?";
+            }
+            
+            // About ABI
+            if (lowerMessage.includes('about') || lowerMessage.includes('who') || lowerMessage.includes('what')) {
+                return "ABI is a cybersecurity specialist and ethical hacker with expertise in penetration testing, vulnerability assessment, and security research. He has conducted numerous security audits and developed custom security tools.";
+            }
+            
+            // Skills
+            if (lowerMessage.includes('skill') || lowerMessage.includes('expert') || lowerMessage.includes('what can you do')) {
+                return "My primary functions include:\n- Answering questions about ABI's security skills\n- Providing cybersecurity resources\n- Explaining security concepts\n- Offering penetration testing advice\n- Helping with security problem-solving";
+            }
+            
+            // Projects
+            if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('build')) {
+                return "ABI has developed several security projects including:\n- Vulnerability Scanner (network/web app security)\n- Threat Monitoring System (SIEM solution)\n- Encrypted Password Manager (AES-256 encryption)\n- Malware Analysis Sandbox\n- Red Team Toolkit";
+            }
+            
+            // Security questions
+            if (lowerMessage.includes('security') || lowerMessage.includes('hack') || lowerMessage.includes('cyber') || lowerMessage.includes('pentest')) {
+                return "Cybersecurity expertise includes:\n- Penetration testing methodologies\n- Web application security\n- Network security\n- Social engineering\n- Incident response\n- Security tool development";
+            }
+            
+            // Certifications
+            if (lowerMessage.includes('cert') || lowerMessage.includes('qualif') || lowerMessage.includes('train')) {
+                return "Security certifications:\n- Certified Ethical Hacker (CEH)\n- Offensive Security Certified Professional (OSCP)\n- CompTIA Security+\n- eLearnSecurity certifications\n\nRegularly participates in CTF challenges and security training.";
+            }
+            
+            // Coding challenges
+            if (lowerMessage.includes('code') || lowerMessage.includes('challenge') || lowerMessage.includes('script')) {
+                return "Check out the coding challenges section for practical security scripting exercises:\n- Password cracking\n- Port scanning\n- Web vulnerability scanning\n\nThese challenges simulate real-world security scenarios.";
+            }
+            
+            // Contact
+            if (lowerMessage.includes('contact') || lowerMessage.includes('reach') || lowerMessage.includes('connect')) {
+                return "You can connect with ABI through his social media links in the footer. For professional inquiries, please use the LinkedIn profile.";
+            }
+            
+            // Help
+            if (lowerMessage.includes('help') || lowerMessage.includes('support')) {
+                return "I can help with:\n- Technical questions about ABI's security work\n- Cybersecurity advice\n- Penetration testing information\n- Security tool recommendations\nTry asking about specific topics like 'pentesting', 'web security', or 'incident response'.";
+            }
+            
+            // Coding topics
+            if (lowerMessage.includes('python') || lowerMessage.includes('scripting')) {
+                return "Python is essential for security professionals. ABI uses Python for:\n- Automating security tasks\n- Developing custom tools\n- Analyzing security data\n- Creating proof-of-concept exploits\n\nCheck out the coding challenges section for examples.";
+            }
+            
+            if (lowerMessage.includes('web security') || lowerMessage.includes('owasp')) {
+                return "Web security involves protecting against threats like:\n- SQL Injection\n- Cross-Site Scripting (XSS)\n- Cross-Site Request Forgery (CSRF)\n- Broken Authentication\n- Security Misconfigurations\n\nABI specializes in identifying and mitigating these vulnerabilities.";
+            }
+            
+            if (lowerMessage.includes('network') || lowerMessage.includes('scan')) {
+                return "Network security includes:\n- Port scanning with tools like Nmap\n- Traffic analysis with Wireshark\n- Firewall configuration\n- Intrusion detection/prevention\n- VPN and secure tunneling\n\nABI has extensive experience in network penetration testing.";
+            }
+            
+            if (lowerMessage.includes('malware') || lowerMessage.includes('virus')) {
+                return "Malware analysis involves:\n- Static analysis (examining code without execution)\n- Dynamic analysis (running in controlled environment)\n- Behavior analysis\n- Signature creation (YARA rules)\n- Reverse engineering\n\nABI has developed tools for automated malware analysis.";
+            }
+            
+            if (lowerMessage.includes('cloud') || lowerMessage.includes('aws') || lowerMessage.includes('azure')) {
+                return "Cloud security focuses on:\n- Identity and Access Management (IAM)\n- Data encryption\n- Configuration auditing\n- Container security\n- Serverless security\n\nABI has experience securing AWS, Azure, and GCP environments.";
+            }
+            
+            if (lowerMessage.includes('forensic') || lowerMessage.includes('investigation')) {
+                return "Digital forensics includes:\n- Disk and memory analysis\n- Network forensics\n- Mobile device forensics\n- Incident response\n- Evidence collection and preservation\n\nABI has conducted forensic investigations for security incidents.";
+            }
+            
+            // Default response
+            const defaultResponses = [
+                "[SYSTEM]: Command not recognized. Please rephrase your query.",
+                "[SYSTEM]: Input unclear. Try asking about ABI's security skills, projects, or expertise.",
+                "[SYSTEM]: For optimal assistance, please specify your query related to cybersecurity.",
+                "[SYSTEM]: My neural networks indicate that request requires clarification.",
+                "[SYSTEM]: Try asking about pentesting, security tools, or incident response."
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+        
+        // Coding challenge tabs
+        function openChallenge(evt, challengeName) {
+            const tabContents = document.getElementsByClassName("challenge-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            
+            const tabLinks = document.getElementsByClassName("challenge-tab");
+            for (let i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].classList.remove("active");
+            }
+            
+            document.getElementById(challengeName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Initialize effects
+        window.addEventListener('load', () => {
+            createBinaryRain();
+            createDataStream();
+            createShootingStars();
+            createParticleNetwork();
+            createThreatMap();
+            setupHackingSimulator();
+            rotateSubtitle();
+            
+            // Trigger terminal animation
+            const terminalLines = document.querySelectorAll('.terminal-line');
+            terminalLines.forEach((line, index) => {
+                line.style.animationDelay = `${index * 0.5}s`;
+            });
+            
+            // Animate skill meters on scroll
+            const skillMeters = document.querySelectorAll('.meter-fill');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const width = entry.target.style.width;
+                        entry.target.style.width = '0';
+                        setTimeout(() => {
+                            entry.target.style.width = width;
+                        }, 100);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            skillMeters.forEach(meter => {
+                observer.observe(meter);
+            });
+        });
+    </script>
+</body>
+</html>
